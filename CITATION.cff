@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite this repository and include the commit you used."
+title: "Design of a Two-Axis Smart Spoon and WFLC-Based Tremor Compensation Considering Actuator Response"
+type: software
+authors:
+  - family-names: Cha
+    given-names: Sojeong
+    affiliation: Ewha Womans University
+  - family-names: Lee
+    given-names: Yunhui
+    affiliation: Ewha Womans University
+  - family-names: Kim
+    given-names: Kyeongmin
+    affiliation: Ewha Womans University
+repository-code: "https://github.com/yoong-wq/HumaNus-SmartSpoon-WFLC"

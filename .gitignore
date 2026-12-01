@@ -221,3 +221,40 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local runs and unpublished sensor records
+/runs/
+/wflc_results/
+/separated_motion.png
+/wflc_frequency_tracking.png
+/wflc_prediction_late.png
+/wflc_error_by_time.png
+*.[zZ][iI][pP]
+*.[cC][sS][vV]
+/data/*
+!/data/README.md
+!/data/synthetic_sample.csv
+
+# Local credentials and identifying metadata
+.env.*
+credentials.json
+secrets.json
+secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+private/
+participant_ids.*
+consent_forms/
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+Thumbs.db
+.DS_Store
+
+# Local MIT draft pending approval from the copyright holders
+/LICENSE

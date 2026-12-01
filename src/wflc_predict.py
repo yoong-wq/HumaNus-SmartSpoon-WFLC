@@ -19,7 +19,7 @@ MU_W = 0.06
 MU_F = 0.001
 WARMUP = 2.0
 MAX_GAP = 0.10
-EXAMPLE = 'bno_live_tremor_20261119_172336.csv'
+EXAMPLE = 'bno_live_tremor_example.csv'
 
 class WFLC:
     """One-harmonic WFLC with normalized frequency update and bounds.
@@ -68,6 +68,8 @@ def main():
     parser.add_argument('zipfile',type=Path)
     parser.add_argument('--horizon-ms',type=float,default=40.0)
     parser.add_argument('--out',type=Path,default=Path('wflc_results'))
+    parser.add_argument('--example', default=EXAMPLE, metavar='CSV_NAME',
+                        help='ZIP member basename for the Roll example (default: %(default)s).')
     args=parser.parse_args()
     h=int(round(args.horizon_ms*FS/1000))
     if not 1 <= h <= 20:
@@ -103,7 +105,7 @@ def main():
                                  wflc_better_than_persistence=m<base))
                 longest=max(chunks,key=lambda c: len(c['time']))
                 if fallback is None: fallback=(name,axis,longest)
-                if Path(name).name==EXAMPLE and axis=='Roll': example=(name,axis,longest)
+                if Path(name).name==args.example and axis=='Roll': example=(name,axis,longest)
     if not rows: raise ValueError('No eligible single-IMU data found.')
     df=pd.DataFrame(rows); df.to_csv(args.out/'prediction_summary.csv',index=False)
     name,axis,c=example or fallback
